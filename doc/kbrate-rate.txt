@@ -1,0 +1,215 @@
+*kbrate-rate.txt*    KBrate Vim Rate Plugin    Last change: 2026-01-15
+
+==============================================================================
+INTRODUCTION                                    *kbrate-rate-introduction*
+
+kbrate.vim is a Vim/Neovim plugin by KBrate Solutions that silently tracks
+your editing habits and provides a "vim rate" score with actionable tips to
+improve your efficiency. Think of it as a fitness tracker for your Vim skills.
+
+Repository: https://github.com/kbrate/vim-rate
+Version: 0.1.0
+License: MIT
+
+==============================================================================
+COMMANDS                                        *kbrate-rate-commands*
+
+------------------------------------------------------------------------------
+Primary Commands                                *kbrate-rate-primary*
+
+:KBRate ~
+    Show current session score with detailed breakdown in a split window.
+    Displays positive contributions, negative penalties, and tailored tips.
+
+:KBRateHistory ~
+    Show last N sessions from history (up to g:kbrate_history_limit).
+
+:KBRateStats ~
+    Show lifetime aggregate statistics (total sessions, keys, time,
+    average/best/worst score).
+
+:KBRateReset ~
+    Reset all current session metrics to zero. Does not affect saved history.
+
+:KBRateToggle ~
+    Enable or disable tracking. Default: enabled.
+
+:KBRateConfig ~
+    Open the user configuration file (~/.config/kbrate/vim-rate/config.vim)
+    in a split window. Creates the file if it doesn't exist.
+
+:KBRateExport ~
+    Export all data to kbrate_export.json and kbrate_export.csv in the
+    current working directory.
+
+------------------------------------------------------------------------------
+Alias Commands                                  *kbrate-rate-aliases*
+
+:VimRate ~
+    Alias for |:KBRate|.
+
+:VimRateHistory ~
+    Alias for |:KBRateHistory|.
+
+:VimRateStats ~
+    Alias for |:KBRateStats|.
+
+==============================================================================
+CONFIGURATION                                   *kbrate-rate-configuration*
+
+All configuration is done via global Vim variables. Set them in your
+|vimrc| or in the user config file (~/.config/kbrate/vim-rate/config.vim).
+
+------------------------------------------------------------------------------
+Options                                         *kbrate-rate-options*
+
+                                            *g:kbrate_enabled*
+g:kbrate_enabled
+    Type: Number
+    Default: 1
+    Set to 0 to disable tracking on startup. Can be toggled at runtime
+    with |:KBRateToggle|.
+
+                                            *g:kbrate_verbose*
+g:kbrate_verbose
+    Type: Number
+    Default: 0
+    Control verbosity:
+        0 - Quiet (no notifications)
+        1 - Show notifications
+        2 - Full logging to error.log
+
+                                            *g:kbrate_history_limit*
+g:kbrate_history_limit
+    Type: Number
+    Default: 50
+    Maximum number of sessions to retain in history file. Older sessions
+    are pruned.
+
+                                            *g:kbrate_alert_threshold*
+g:kbrate_alert_threshold
+    Type: Number
+    Default: 30
+    Score threshold below which a warning tip is shown.
+
+                                            *g:kbrate_log_level*
+g:kbrate_log_level
+    Type: String
+    Default: "info"
+    Valid values: "debug", "info", "warn", "error"
+    Controls log filtering level.
+
+                                            *g:kbrate_data_dir*
+g:kbrate_data_dir
+    Type: String
+    Default: "~/.local/share/kbrate/vim-rate/"
+    Directory where session data, history, and stats are stored.
+
+------------------------------------------------------------------------------
+Example Config                                 *kbrate-rate-config-example*
+
+Put this in ~/.vim/vimrc or ~/.config/nvim/init.vim: >
+    " Enable kbrate.vim
+    let g:kbrate_enabled = 1
+    let g:kbrate_verbose = 1
+    let g:kbrate_history_limit = 100
+    let g:kbrate_alert_threshold = 40
+    let g:kbrate_log_level = "info"
+    let g:kbrate_data_dir = expand("~/.local/share/kbrate/vim-rate/")
+<
+
+Or create ~/.config/kbrate/vim-rate/config.vim: >
+    let g:kbrate_verbose = 1
+    let g:kbrate_history_limit = 100
+<
+
+==============================================================================
+SCORING ALGORITHM                               *kbrate-rate-scoring*
+
+The scoring algorithm evaluates your Vim proficiency by tracking specific
+actions and rewarding efficient patterns while penalizing inefficient ones.
+
+------------------------------------------------------------------------------
+Base Score                                      *kbrate-rate-base-score*
+
+All sessions start with a base score of 50.
+
+------------------------------------------------------------------------------
+Positive Adjustments                            *kbrate-rate-positive*
+
+    Action                        Points ~
+    Count prefix usage            +2 per command
+    Word jumps (w, b, e, ge)      +1 per use
+    Line end/start ($, ^, 0)      +1 per use
+    Character find (f, F, t, T)   +2 per use
+    Search (/, ?)                 +3 per search
+    Mark usage                    +5 per unique mark per session
+    Text objects                  +2 per use
+    Dot command (.)               +1 per use
+    Jump list (C-o, C-i)          +1 per use
+
+------------------------------------------------------------------------------
+Negative Adjustments                            *kbrate-rate-negative*
+
+    Action                                  Penalty ~
+    Repeated same key without count         -1 per extra press beyond 2
+    Excessive h/j/k/l chain (>10 straight)  -2 per 10
+    Unnecessary mode switches (fast cycle)  -1 per switch
+    dd on single line                       -1 per occurrence
+    x repeated (>3 in a row)                -1 per 3 xs
+
+------------------------------------------------------------------------------
+Formula                                         *kbrate-rate-formula*
+
+    adjustment = (positive_sum - negative_sum) / total_keystrokes * 100
+    final_score = min(100, max(0, 50 + adjustment)) ~
+
+The score ranges from 0 (worst) to 100 (perfect).
+
+==============================================================================
+FAQ                                             *kbrate-rate-faq*
+
+------------------------------------------------------------------------------
+Q: Does this plugin affect Vim's performance?   *kbrate-rate-performance*
+
+A: No. All tracking completes in <5ms per keystroke. Cursor movements are
+debounced (recorded every 10th move). Saves are batched every 50 keystrokes
+or 5 minutes.
+
+------------------------------------------------------------------------------
+Q: Where is my data stored?                     *kbrate-rate-data-storage*
+
+A: All data is stored locally in ~/.local/share/kbrate/vim-rate/.
+No data is ever sent over the network.
+
+------------------------------------------------------------------------------
+Q: How do I reset my data?                      *kbrate-rate-reset*
+
+A: Use |:KBRateReset| to clear the current session. To clear all history
+and stats, delete the files in ~/.local/share/kbrate/vim-rate/.
+
+------------------------------------------------------------------------------
+Q: Can I use this with Neovim?                  *kbrate-rate-neovim*
+
+A: Yes! kbrate.vim works with both Vim (8.0+) and Neovim (0.5+).
+
+------------------------------------------------------------------------------
+Q: The score seems wrong. What happened?        *kbrate-rate-troubleshooting*
+
+A: Scores are evaluated based on the current session's recorded metrics.
+If tracking was disabled at some point (:KBRateToggle), some actions may
+not have been recorded. Check g:kbrate_verbose=2 for detailed logging in
+the error.log file.
+
+==============================================================================
+CHANGELOG                                       *kbrate-rate-changelog*
+
+v0.1.0 (2026-01-15) ~
+    - Initial release
+    - Core tracking: 10 keystroke categories
+    - Scoring algorithm with positive/negative adjustments
+    - 8 commands with 3 aliases
+    - Persistent storage with history and stats
+    - Help documentation (:help kbrate-rate)
+
+ vim:tw=78:ts=2:ft=help:norl:

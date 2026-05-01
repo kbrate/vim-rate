@@ -1,0 +1,72 @@
+
+{
+  "history": 
+  [
+    
+    {
+      "negative_points": 
+      {
+      },
+      "tips": 
+      [
+        "Try count prefixes like '4j' instead of 'jjjj' (saved 8 times)",
+        "Learn 'ciw' - changes inner word (saves keystrokes)",
+        "Try 'da(' to delete inside parentheses",
+        "Use 'f'/'t' to jump to characters instead of 'l' repeatedly",
+        "Use 'w'/'b' for word navigation instead of 'h'/'l'"
+      ]
+    },
+    "mode_times",
+    
+    {
+    },
+    "total_keystrokes",
+    "timestamp",
+    "2026-05-01T23:28:31",
+    "positive_points",
+    
+    {
+    },
+    "duration_seconds",
+    
+    {
+      "negative_points": 
+      {
+      },
+      "tips": 
+      [
+        "Learn 'ciw' - changes inner word (saves keystrokes)",
+        "Try 'da(' to delete inside parentheses",
+        "Use 'f'/'t' to jump to characters instead of 'l' repeatedly",
+        "Use 'w'/'b' for word navigation instead of 'h'/'l'"
+      ]
+    },
+    "mode_times",
+    
+    {
+    },
+    "total_keystrokes",
+    "timestamp",
+    "2026-05-01T23:27:46",
+    "positive_points",
+    
+    {
+    },
+    "duration_seconds",
+    
+    {
+      "negative_points": 
+      {
+      }
+    },
+    "tips",
+    "Try count prefixes like '4j' instead of 'jjjj' (saved 30 times)",
+    "Learn 'ciw' - changes inner word (saves keystrokes)",
+    "Try 'da(' to delete inside parentheses",
+    "Use 'f'/'t' to jump to characters instead of 'l' repeatedly",
+    "Use 'w'/'b' for word navigation instead of 'h'/'l'"
+  ],
+  "stats": 
+  {
+  }
+}
